@@ -17,6 +17,8 @@ import android.webkit.WebChromeClient
 import android.webkit.WebResourceRequest
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import android.graphics.Color
+import androidx.core.view.WindowInsetsControllerCompat
 import android.widget.EditText
 import android.widget.ProgressBar
 import android.widget.Toast
@@ -76,6 +78,7 @@ class MainActivity : AppCompatActivity() {
 
             override fun onPageFinished(view: WebView?, url: String?) {
                 progressBar.visibility = View.GONE
+                applyStatusBarColorFromPage()
             }
 
             override fun onReceivedSslError(
@@ -124,6 +127,34 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    /**
+     * Paint the status bar to match the loaded page background so the app
+     * blends edge-to-edge with Open WebUI (dark or light theme) instead of
+     * showing a colored banner.
+     */
+    private fun applyStatusBarColorFromPage() {
+        val js = "(function(){var c=getComputedStyle(document.body).backgroundColor;" +
+            "if(c==='transparent'||c==='rgba(0, 0, 0, 0)'){" +
+            "c=getComputedStyle(document.documentElement).backgroundColor;}return c;})()"
+        webView.evaluateJavascript(js) { value ->
+            val rgb = parseCssColor(value ?: return@evaluateJavascript)
+                ?: return@evaluateJavascript
+            window.statusBarColor = rgb
+            val luminance = (0.299 * Color.red(rgb) + 0.587 * Color.green(rgb) +
+                    0.114 * Color.blue(rgb)) / 255.0
+            WindowInsetsControllerCompat(window, window.decorView)
+                .isAppearanceLightStatusBars = luminance > 0.5
+        }
+    }
+
+    private fun parseCssColor(value: String): Int? {
+        val unquoted = value.trim().trim('"')
+        val rgb = Regex("""rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)""").find(unquoted)
+            ?: return null
+        val (r, g, b) = rgb.destructured
+        if (unquoted.startsWith("rgba") && unquoted.endsWith(", 0)")) return null
+        return Color.rgb(r.toInt(), g.toInt(), b.toInt())
+    }
     private fun connectFromInput() {
         val raw = urlInput.text.toString().trim()
         var candidate = raw
