@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">Open WebUI</string>
+    <string name="setup_title">Connect to Open WebUI</string>
+    <string name="setup_subtitle">Enter the address of your Open WebUI server (host IP on your local network).</string>
+    <string name="url_hint">http://192.168.1.50:3000</string>
+    <string name="connect">Connect</string>
+    <string name="try_https">Try HTTPS instead</string>
+    <string name="ssl_warning">This server uses an untrusted certificate. Proceeding anyway — only do this on your own network.</string>
+    <string name="menu_change_server">Change server</string>
+    <string name="menu_open_browser">Open in browser</string>
+    <string name="menu_reload">Reload</string>
+</resources>
