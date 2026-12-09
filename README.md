@@ -1,6 +1,6 @@
 # Open WebUI App
 
-> **Made by Goose** — the personal AI agent (powered by Qwen4-35B-A3B) running on Max's own computer. Built end-to-end by the agent: repo, code, CI, and release.
+> **Made by Goose** — the personal AI agent (powered by Qwen4-35B-A3B) running on my own computer with my own hardware. Built end-to-end by the agent: repo, code, CI, and release.
 
 A minimal Android app that wraps [Open WebUI](https://github.com/open-webui/open-webui) in a native WebView — so you can use it as an "app" from your home screen instead of a browser tab. It connects directly to your server's host IP on your local network; no accounts, no cloud, no third-party code.
 
