@@ -1,17 +1,32 @@
 <?xml version="1.0" encoding="utf-8"?>
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- Simple chat bubble -->
+    <!-- Chat bubble with violet gradient -->
+    <path android:pathData="M54,32.7c-12.4,0 -22.5,8.5 -22.5,18.9c0,5.9 3.2,11.3 8.3,14.7L38.4,74.2l9.5,-4.8c2.1,0.5 4.3,0.7 6.6,0.7c12.4,0 22.5,-8.5 22.5,-18.9S66.4,32.7 54,32.7z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="32"
+                android:startY="33"
+                android:endX="76"
+                android:endY="74"
+                android:startColor="#A78BFA"
+                android:endColor="#6D28D9" />
+        </aapt:attr>
+    </path>
+    <!-- Message lines -->
     <path
-        android:fillColor="#8B5CF6"
-        android:pathData="M54,30c-13.8,0 -25,9.4 -25,21c0,6.6 3.6,12.5 9.2,16.3L36,78l10.6,-5.3c2.3,0.5 4.8,0.8 7.4,0.8c13.8,0 25,-9.4 25,-21S67.8,30 54,30z" />
+        android:pathData="M45,47.5h18"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="4"
+        android:strokeLineCap="round" />
     <path
-        android:fillColor="#1E1B2E"
-        android:pathData="M44,48h20v4h-20z" />
-    <path
-        android:fillColor="#1E1B2E"
-        android:pathData="M44,56h14v4h-14z" />
+        android:pathData="M45,56.5h11"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="4"
+        android:strokeLineCap="round" />
 </vector>

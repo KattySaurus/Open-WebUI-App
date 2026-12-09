@@ -13,6 +13,10 @@ A minimal Android app that wraps [Open WebUI](https://github.com/open-webui/open
 - Proceeds past self-signed TLS warnings (with a toast) — handy for LAN HTTPS setups
 - Back button navigates within the web app before exiting
 
+## Download
+
+Grab the latest APK from the [Releases page](https://github.com/KattySaurus/openwebui-app/releases) (e.g. `OpenAppUI-v1.2.apk`), copy it to your phone and install.
+
 ## Building
 
 ### Option A: GitHub Actions (no local setup needed)
@@ -43,3 +47,6 @@ Or copy the APK to your phone and open it (allow "install unknown apps" when pro
 - The app targets Android 8.0+ (minSdk 26).
 - `usesCleartextTraffic` is enabled so plain `http://` LAN addresses work.
 - The app only ever talks to the address you configure; nothing phones home.
+## License
+
+MIT — see [LICENSE](LICENSE).
