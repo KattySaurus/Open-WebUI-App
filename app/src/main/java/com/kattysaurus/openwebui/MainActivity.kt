@@ -11,6 +11,7 @@ import android.view.Menu
 import android.view.MenuItem
 import android.view.View
 import android.webkit.CookieManager
+import android.webkit.SslError
 import android.webkit.SslErrorHandler
 import android.webkit.WebChromeClient
 import android.webkit.WebResourceRequest
@@ -80,7 +81,7 @@ class MainActivity : AppCompatActivity() {
             override fun onReceivedSslError(
                 view: WebView?,
                 handler: SslErrorHandler?,
-                error: android.webkit.SslError?
+                error: SslError?
             ) {
                 // Self-signed certs are common on a home LAN. Proceed, but warn once.
                 Toast.makeText(
