@@ -47,6 +47,7 @@ Or copy the APK to your phone and open it (allow "install unknown apps" when pro
 - The app targets Android 8.0+ (minSdk 26).
 - `usesCleartextTraffic` is enabled so plain `http://` LAN addresses work.
 - The app only ever talks to the address you configure; nothing phones home.
+- To refresh the page, drag down from the top banner, either the coloured banner near status icons or the top Open WebUI menu work
 ## License
 
 MIT — see [LICENSE](LICENSE).
