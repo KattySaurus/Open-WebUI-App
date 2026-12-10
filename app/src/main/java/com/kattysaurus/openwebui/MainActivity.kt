@@ -38,6 +38,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var progressBar: ProgressBar
 
     private var serverUrl: String = ""
+    private var wasStopped = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -187,6 +188,23 @@ class MainActivity : AppCompatActivity() {
         urlInput.selectAll()
     }
 
+    override fun onStop() {
+        super.onStop()
+        // Remember we left the app so we can re-sync on return.
+        wasStopped = true
+    }
+
+    override fun onResume() {
+        super.onResume()
+        val shouldReload = wasStopped
+        wasStopped = false
+        // Open WebUI sessions can go stale while backgrounded (websockets
+        // drop, etc.), so reload the page when re-entering the app.
+        if (shouldReload && ::webView.isInitialized && webView.url != null &&
+                !webView.isLoading) {
+            webView.reload()
+        }
+    }
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
         menu.add(0, MENU_CHANGE_SERVER, 0, R.string.menu_change_server).apply {
             setShowAsAction(MenuItem.SHOW_AS_ACTION_NEVER)
