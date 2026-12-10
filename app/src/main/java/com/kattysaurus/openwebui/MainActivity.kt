@@ -201,7 +201,7 @@ class MainActivity : AppCompatActivity() {
         // Open WebUI sessions can go stale while backgrounded (websockets
         // drop, etc.), so reload the page when re-entering the app.
         if (shouldReload && ::webView.isInitialized && webView.url != null &&
-                !webView.isLoading) {
+                webView.progress < 100) {
             webView.reload()
         }
     }
